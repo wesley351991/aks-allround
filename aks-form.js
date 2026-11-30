@@ -19,14 +19,14 @@ window.AKSF={
  bind:function(get){
   var f=document.getElementById('aksf');if(!f)return;
   function save(){F.forEach(function(x){D[x[0]]=document.getElementById('af_'+x[0]).value});D.notes=document.getElementById('af_notes').value;D.km=document.getElementById('af_km').value;D.home=document.getElementById('af_home').value;var k=parseFloat(D.km)||0;document.getElementById('af_tr').textContent='Transport: € 1,50 per km'+(k?' = € '+(k*1.5).toFixed(2).replace('.',','):'');D.agree=document.getElementById('af_agree').checked}
-  function text(){var s=get(),t='Offerte-aanvraag via aksallround.nl: '+s.title+'\n\n'+s.text+'\n\nGEGEVENS\nNaam: '+D.name+'\nE-mail: '+D.mail+'\nTelefoon: '+D.phone+'\nAdres: '+D.street+', '+D.zip+' '+D.place+'\nSoort woning: '+D.home+'\nAfstand: '+(D.km||'0')+' km (transport € '+((parseFloat(D.km)||0)*1.5).toFixed(2).replace('.',',')+')'+(D.notes?'\nOpmerkingen: '+D.notes:'');return {s:s,t:t}}
+  function text(){var s=get(),t='Offerte-aanvraag via askallround.nl: '+s.title+'\n\n'+s.text+'\n\nGEGEVENS\nNaam: '+D.name+'\nE-mail: '+D.mail+'\nTelefoon: '+D.phone+'\nAdres: '+D.street+', '+D.zip+' '+D.place+'\nSoort woning: '+D.home+'\nAfstand: '+(D.km||'0')+' km (transport € '+((parseFloat(D.km)||0)*1.5).toFixed(2).replace('.',',')+')'+(D.notes?'\nOpmerkingen: '+D.notes:'');return {s:s,t:t}}
   function wa(){save();document.getElementById('af_wa').href='https://wa.me/31641071486?text='+encodeURIComponent(text().t)}
   f.oninput=wa;wa();
   f.onsubmit=function(e){e.preventDefault();save();var err=document.getElementById('af_err'),bad=null;
    F.forEach(function(x){var el=document.getElementById('af_'+x[0]);el.style.borderColor='#e3dfd6';var v=D[x[0]].trim();if(!v||(x[2]==='email'&&!/^\S+@\S+\.\S+$/.test(v))){el.style.borderColor='#b3261e';if(!bad)bad=el}});
    if(!bad&&!D.agree)bad=document.getElementById('af_agree');
    if(bad){err.hidden=false;err.textContent='Vul alle velden met * in en ga akkoord.';bad.focus();return}
-   err.hidden=true;var r=text(),url='mailto:info@aksallround.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+r.s.title+' ('+D.name+')')+'&body='+encodeURIComponent(r.t);
+   err.hidden=true;var r=text(),url='mailto:info@askallround.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+r.s.title+' ('+D.name+')')+'&body='+encodeURIComponent(r.t);
    try{(window.top||window).location.href=url}catch(x){location.href=url}
    document.getElementById('af_ok').hidden=false}
  }
