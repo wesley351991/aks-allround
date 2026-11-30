@@ -10,9 +10,9 @@ window.AKSF={
   h+='<label style="display:grid;gap:5px;font-weight:700">Opmerkingen<textarea id="af_notes" rows="3" style="font:inherit;font-weight:500;padding:13px;border:2px solid #e3dfd6;border-radius:12px;background:#fff;color:#161512;width:100%" placeholder="Bijvoorbeeld bereikbaarheid of vragen. Foto\'s kun je daarna als bijlage in de e-mail zetten.">'+D.notes.replace(/</g,'&lt;')+'</textarea></label>';
   h+='<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input id="af_agree" type="checkbox"'+(D.agree?' checked':'')+' style="width:22px;height:22px;margin-top:3px;flex:none"><span>Ik ga akkoord dat ASK Allround mijn gegevens gebruikt om contact met mij op te nemen over deze offerte. *</span></label>';
   h+='<div id="af_err" role="alert" style="color:#b3261e;font-weight:700" hidden></div>';
-  h+='<button type="submit" class="btn cu" style="width:100%">Verstuur aanvraag via e-mail</button>';
+  h+='<button type="submit" class="btn cu" style="width:100%">Verstuur aanvraag</button>';
   h+='<a class="btn ghost" id="af_wa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Of stuur via WhatsApp</a>';
-  h+='<p class="hint" style="margin:0">Je e-mailapp opent met al je keuzes en gegevens. Controleer en verstuur zelf. Zo nodig kun je foto\'s als bijlage toevoegen.</p>';
+  h+='<p class="hint" style="margin:0">Je aanvraag komt direct bij ons binnen. Foto\'s sturen? Mail ze naar info@askallround.nl of app ons.</p>';
   h+='<div id="af_ok" style="background:#e8f3e6;border-radius:12px;padding:12px;font-weight:600" hidden>Bedankt! Je e-mailapp is geopend. Verstuur de e-mail om de aanvraag bij ons te melden. Lukt het niet? Bel 06 41 07 14 86.</div>';
   h+='</form>';
   return h},
@@ -26,9 +26,12 @@ window.AKSF={
    F.forEach(function(x){var el=document.getElementById('af_'+x[0]);el.style.borderColor='#e3dfd6';var v=D[x[0]].trim();if(!v||(x[2]==='email'&&!/^\S+@\S+\.\S+$/.test(v))){el.style.borderColor='#b3261e';if(!bad)bad=el}});
    if(!bad&&!D.agree)bad=document.getElementById('af_agree');
    if(bad){err.hidden=false;err.textContent='Vul alle velden met * in en ga akkoord.';bad.focus();return}
-   err.hidden=true;var r=text(),url='mailto:info@askallround.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+r.s.title+' ('+D.name+')')+'&body='+encodeURIComponent(r.t);
-   try{(window.top||window).location.href=url}catch(x){location.href=url}
-   document.getElementById('af_ok').hidden=false}
+   err.hidden=true;var r=text(),btn=f.querySelector('button[type=submit]'),ok=document.getElementById('af_ok');
+   var url='mailto:info@askallround.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+r.s.title+' ('+D.name+')')+'&body='+encodeURIComponent(r.t);
+   btn.disabled=true;btn.textContent='Versturen...';
+   fetch('https://formsubmit.co/ajax/info@askallround.nl',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Offerte-aanvraag: '+r.s.title+' ('+D.name+')',_template:'box',_captcha:'false',Naam:D.name,Email:D.mail,Telefoon:D.phone,_replyto:D.mail,Aanvraag:r.t})})
+   .then(function(x){return x.json()}).then(function(j){if(!(j&&(j.success===true||j.success==='true')))throw 0;ok.textContent='Bedankt! Je aanvraag is verstuurd. We nemen zo snel mogelijk contact met je op. Liever direct? Bel 06 41 07 14 86.';ok.hidden=false;btn.textContent='Aanvraag verstuurd'})
+   .catch(function(){btn.disabled=false;btn.textContent='Verstuur aanvraag';try{(window.top||window).location.href=url}catch(x){location.href=url}ok.textContent='Je e-mailapp is geopend. Verstuur de e-mail om de aanvraag bij ons te melden. Lukt het niet? Bel 06 41 07 14 86.';ok.hidden=false})}
  }
 };
 })();
