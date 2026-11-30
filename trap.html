@@ -1,0 +1,82 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Trap samenstellen | AKS Allround</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+.stage{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:4}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+h2{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt{display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;width:100%}
+.opt.on{border-color:var(--cu);background:#fff7ee;box-shadow:0 0 0 3px rgba(168,86,26,.15)}
+.opt svg{width:100%;height:64px;background:#f3efe6;border-radius:10px}.opt b{font-size:.98rem}.opt .d{color:var(--mute);font-size:.84rem;line-height:1.3}.opt em{font-style:normal;font-weight:800;color:var(--cu);font-size:.88rem}
+.lbl{font-weight:800;margin:18px 0 8px}
+.step{display:flex;align-items:center;gap:10px;margin:8px 0}
+.step .nm{flex:1;font-weight:700}.step .nm small{display:block;font-weight:500;color:var(--mute)}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid var(--blk);background:#fff;font:700 24px/1 inherit;cursor:pointer;color:var(--blk)}
+.step output{min-width:78px;text-align:center;font-weight:800;font-size:1.2rem}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}.sw button.on{box-shadow:0 0 0 3px var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink)}.chip.on{background:var(--blk);border-color:var(--blk);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;border:2px solid var(--blk);background:var(--blk);color:#fff;cursor:pointer}.btn.ghost{background:#fff;color:var(--blk)}.btn.cu{background:var(--cu);border-color:var(--cu)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.sum div span:last-child{font-weight:800;text-align:right}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blk);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.bar b{font-size:1.3rem;margin-right:auto}.bar span{opacity:.8}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;background:var(--cu2);color:#fff;cursor:pointer}
+</style></head><body>
+<main class="wrap"><div class="stage"><iframe id="f3d" title="3D trap" style="width:100%;height:470px;border:0;display:block;background:#fff"></iframe></div><div class="tabs" id="tabs"></div><section class="card" id="step"></section></main>
+<div class="bar"><span>Totaal</span><b id="price">Op aanvraag</b><button id="goSum" type="button">Bekijk</button></div>
+<script src="aks-form.js"></script><script>
+(function(){
+var eur=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')};
+/* PRIJZEN per tred (indicatief, aanpasbaar) */
+var PR={dicht:185,open:160,kleur:[0,0,10,10,10,0],stoot:[0,5,5],verwijder:15,breed:20};
+var COL=['Eiken naturel','Licht eiken','Gerookt eiken','Donker eiken','Walnoot','Vergrijsd eiken'],CC=['#c9a06a','#d9b98a','#8a6a48','#5a4030','#4a3426','#a39a8c'],STO=['Bijpassend hout','Wit','Zwart'];
+var S={steps:13,width:.9,style:0,color:0,extras:1,remove:0};
+var TABS=['Maat','Trap','Hout','Stootbord','Totaal','Gegevens'],cur=0;
+function ico(k,i){var c='#c9884d',o='<svg viewBox="0 0 120 64" aria-hidden="true">';
+ if(k==='trap'){for(var j=0;j<5;j++){var x=16+j*20,y=48-j*9;o+='<rect x="'+x+'" y="'+y+'" width="20" height="'+(i?3:9)+'" fill="'+(i?c:'#d8d5cc')+'"/>';if(!i)o+='<rect x="'+x+'" y="'+y+'" width="20" height="3" fill="'+c+'"/>'}if(i)o+='<path d="M16 54L16 50M96 54L96 14" stroke="#555" stroke-width="3"/>'}
+ if(k==='sto'){for(var j=0;j<4;j++){var x=18+j*24,y=46-j*10;o+='<rect x="'+x+'" y="'+(y-7)+'" width="24" height="3" fill="'+c+'"/><rect x="'+x+'" y="'+(y-4)+'" width="3" height="'+(10)+'" fill="'+['#d8b27c','#fff','#26282a'][i]+'" stroke="#bbb" stroke-width=".5"/>'}o+='<rect x="14" y="50" width="96" height="4" fill="#d8d5cc"/>'}
+ return o+'</svg>'}
+function lines(){var n=S.steps,L=[],per=(S.style?PR.open:PR.dicht)+PR.kleur[S.color]+(S.width>1.2?PR.breed:0)+(S.style?0:PR.stoot[S.extras]);
+ L.push([n+' treden, '+(S.style?'open trap':'dichte trap')+', '+COL[S.color]+', '+S.width.toFixed(2).replace('.',',')+' m breed',per*n]);
+ if(!S.style)L.push(['Stootborden: '+STO[S.extras],null,1]);
+ if(S.remove)L.push(['Oude bekleding verwijderen',PR.verwijder*n]);
+ return L}
+function total(){var t=0;lines().forEach(function(l){if(l[1]!=null)t+=l[1]});return t}
+function opt(on,attr,svg,b,d){return '<button type="button" class="opt'+(on?' on':'')+'" '+attr+'>'+(svg||'')+'<b>'+b+'</b>'+(d?'<span class="d">'+d+'</span>':'')+'</button>'}
+function stp(key,label,min,max,st,u,dec){return '<div class="step"><div class="nm">'+label+'<small>'+String(min).replace('.',',')+' – '+String(max).replace('.',',')+' '+u+'</small></div><button type="button" data-st="'+key+'" data-d="-'+st+'" aria-label="minder">−</button><output>'+S[key].toFixed(dec).replace('.',',')+' '+u+'</output><button type="button" data-st="'+key+'" data-d="'+st+'" aria-label="meer">+</button></div>'}
+var LIM={steps:[3,20,1],width:[.6,1.8,.05]};
+function head(t,s){return '<h2>'+t+'</h2><p class="sub">'+s+'</p>'}
+function render(){
+ document.getElementById('tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" data-go="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('');
+ var h='';
+ if(cur===0)h=head('Hoe groot is je trap?','Tel de treden en meet de breedte.')+stp('steps','Aantal treden',3,20,1,'',0)+stp('width','Trapbreedte',.6,1.8,.05,'m',2);
+ if(cur===1)h=head('Wat voor trap heb je?','De trap die je nu hebt.')+'<div class="opts">'+opt(S.style===0,'data-style="0"',ico('trap',0),'Dichte trap','Met stootborden')+opt(S.style===1,'data-style="1"',ico('trap',1),'Open trap','Zonder stootborden')+'</div>';
+ if(cur===2)h=head('Kies je hout','Eiken overzettreden in 6 kleuren.')+'<div class="lbl" style="margin-top:0">Kleur: <span style="color:var(--cu)">'+COL[S.color]+'</span></div><div class="sw">'+COL.map(function(n,i){return '<button type="button" class="'+(S.color===i?'on':'')+'" data-col="'+i+'" style="background:'+CC[i]+'" aria-label="'+n+'"></button>'}).join('')+'</div>';
+ if(cur===3)h=S.style?head('Stootborden','Een open trap heeft geen stootborden.')+'<div class="lbl" style="margin-top:0">Oude bekleding</div>'+rem():head('Stootborden','Kies de kleur van de stootborden.')+'<div class="opts">'+STO.map(function(n,i){return opt(S.extras===i,'data-ex="'+i+'"',ico('sto',i),n)}).join('')+'</div><div class="lbl">Oude bekleding</div>'+rem();
+ if(cur===4)h=head('Jouw trap','Na opmeten volgt de definitieve prijs.')+'<div class="sum">'+lines().map(function(l){return '<div><span>'+l[0]+'</span><span>'+(l[1]==null?'Inbegrepen':eur(l[1]))+'</span></div>'}).join('')+'<div><span><b>Totaal</b></span><span>'+eur(total())+'</span></div></div><div class="nav"><button class="btn ghost" type="button" data-go="3">Terug</button><button class="btn cu" type="button" data-go="5">Volgende</button></div>';
+ if(cur<4)h+='<div class="nav">'+(cur?'<button class="btn ghost" type="button" data-go="'+(cur-1)+'">Terug</button>':'<span></span>')+'<button class="btn" type="button" data-go="'+(cur+1)+'">Volgende</button></div>';
+ if(cur===5)h=head('Jouw gegevens','Vul je gegevens in en verstuur je aanvraag.')+AKSF.html()+'<div class="nav"><button class="btn ghost" type="button" data-go="4">Terug</button><span></span></div>';document.getElementById('step').innerHTML=h;document.getElementById('price').textContent=eur(total());bind();if(cur===5)AKSF.bind(function(){return {title:'Trap',text:lines().map(function(l){return '- '+l[0]+': '+(l[1]==null?'inbegrepen':eur(l[1]))}).join('\n')+'\nTotaal: '+eur(total())+'\n\n'+det()}});sync3();post()}
+function rem(){return '<div class="chips"><button type="button" class="chip'+(S.remove===0?' on':'')+'" data-rm="0">Al verwijderd</button><button type="button" class="chip'+(S.remove===1?' on':'')+'" data-rm="1">Jullie verwijderen</button></div>'}
+function v3(){return {steps:S.steps,width:S.width,style:S.style,color:S.color,extras:S.extras,remove:S.remove}}
+var f3=document.getElementById('f3d'),ready=false;
+function sync3(){if(!ready)return;try{f3.contentWindow.postMessage({aksEvent:'cine-view',v:v3()},location.origin)}catch(e){}}
+f3.addEventListener('load',function(){ready=true;setTimeout(sync3,500)});
+(function(){var o=v3(),q=new URLSearchParams({embed:'1',type:'stairs',view:'only',v:'90'});Object.keys(o).forEach(function(k){q.set(k,o[k])});f3.src='projecten3d.html?v=91&'+q})();
+function det(){return lines().map(function(x){return x[0]}).join('; ')}
+function post(){var hh=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+110;try{parent.postMessage({aksEvent:'resize',height:hh},location.origin);parent.postMessage({aksEvent:'offerte-height',height:hh},location.origin);parent.postMessage({aksEvent:'cine-price',total:Math.round(total()),text:eur(total())},location.origin)}catch(e){}}
+if(window.parent!==window){var st=document.createElement('style');st.textContent='.bar{display:none!important}body{padding-bottom:20px!important}';document.head.append(st)}
+function bind(){var q=function(s,f){document.querySelectorAll(s).forEach(f)},ch=function(s,f){q(s,function(b){b.onclick=function(){f(b);render()}})};
+ ch('[data-go]',function(b){cur=+b.dataset.go;window.scrollTo(0,0)});
+ ch('[data-style]',function(b){S.style=+b.dataset.style});ch('[data-col]',function(b){S.color=+b.dataset.col});ch('[data-ex]',function(b){S.extras=+b.dataset.ex});ch('[data-rm]',function(b){S.remove=+b.dataset.rm});
+ ch('[data-st]',function(b){var k=b.dataset.st,L=LIM[k],v=+(S[k]+ +b.dataset.d).toFixed(2);S[k]=Math.max(L[0],Math.min(L[1],v))});
+ var add=document.getElementById('add');if(add)add.onclick=function(){var p={job:'Houten trapbekleding',qty:S.steps,rate:Math.round(total()/S.steps*100)/100,option:1-S.style,details:det()};window.open('offerte.html?v=91&project='+encodeURIComponent(JSON.stringify(p))+'#items','_top')}}
+document.getElementById('goSum').onclick=function(){cur=4;render();window.scrollTo(0,0)};
+render();
+})();
+</script></body></html>

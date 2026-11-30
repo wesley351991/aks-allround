@@ -1,0 +1,85 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rabat samenstellen | AKS Allround</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+.stage{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:4}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+h2{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt{display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;width:100%}
+.opt.on{border-color:var(--cu);background:#fff7ee;box-shadow:0 0 0 3px rgba(168,86,26,.15)}
+.opt svg{width:100%;height:64px;background:#f3efe6;border-radius:10px}.opt b{font-size:.98rem}.opt .d{color:var(--mute);font-size:.84rem;line-height:1.3}.opt em{font-style:normal;font-weight:800;color:var(--cu);font-size:.88rem}
+.lbl{font-weight:800;margin:18px 0 8px}
+.step{display:flex;align-items:center;gap:10px;margin:8px 0}
+.step .nm{flex:1;font-weight:700}.step .nm small{display:block;font-weight:500;color:var(--mute)}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid var(--blk);background:#fff;font:700 24px/1 inherit;cursor:pointer;color:var(--blk)}
+.step output{min-width:78px;text-align:center;font-weight:800;font-size:1.2rem}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}.sw button.on{box-shadow:0 0 0 3px var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink)}.chip.on{background:var(--blk);border-color:var(--blk);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;border:2px solid var(--blk);background:var(--blk);color:#fff;cursor:pointer}.btn.ghost{background:#fff;color:var(--blk)}.btn.cu{background:var(--cu);border-color:var(--cu)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.sum div span:last-child{font-weight:800;text-align:right}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blk);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.bar b{font-size:1.3rem;margin-right:auto}.bar span{opacity:.8}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;background:var(--cu2);color:#fff;cursor:pointer}
+</style></head><body>
+<main class="wrap"><div class="stage"><iframe id="f3d" title="3D rabat" style="width:100%;height:470px;border:0;display:block;background:#fff"></iframe></div><div class="tabs" id="tabs"></div><section class="card" id="step"></section></main>
+<div class="bar"><span>Totaal</span><b id="price">Op aanvraag</b><button id="goSum" type="button">Bekijk</button></div>
+<script src="aks-form.js"></script><script>
+(function(){
+var eur=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')};
+/* PRIJZEN per m2 (indicatief, aanpasbaar) */
+var PR={hout:100,comp:135,vert:10,kleur:[0,0,5,5,0,0],behandel:12,verwijder:15,hoek:35,steiger:8};
+var MAT=['Houten rabat','Composiet rabat'],DIR=['Horizontaal','Verticaal'],COL=['Licht eiken','Teak','Walnoot','Antraciet','Wit','Grijs'],CC=['#c5a879','#af7947','#684733','#373b3f','#e6e2d9','#939598'];
+var S={width:5,height:2.8,style:0,dir:0,color:0,behandel:0,remove:0,hoek:0,steiger:0};
+var TABS=['Maat','Profiel','Kleur','Extra','Totaal','Gegevens'],cur=0;
+function ico(i,d){var o='<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="10" y="6" width="100" height="52" rx="3" fill="#e9e5db"/>',cl=i?'#8d8f8f':'#b98c5a';
+ if(!d){for(var y=0;y<7;y++)o+='<path d="M12 '+(14+y*7)+'L108 '+(14+y*7)+'L108 '+(9+y*7)+'L12 '+(11+y*7)+'Z" fill="'+cl+'" stroke="#fff" stroke-width=".6"/>'}
+ else{for(var k=0;k<12;k++)o+='<rect x="'+(12+k*8)+'" y="8" width="7" height="48" fill="'+cl+'"/>'}
+ return o+'</svg>'}
+function m2(){return +(S.width*S.height).toFixed(2)}
+function lines(){var a=m2(),per=(S.style?PR.comp:PR.hout)+(S.dir?PR.vert:0)+PR.kleur[S.color]+(S.style?0:(S.behandel?PR.behandel:0)),L=[];
+ L.push([MAT[S.style]+' '+DIR[S.dir].toLowerCase()+', '+COL[S.color].toLowerCase()+' ('+S.width.toFixed(1).replace('.',',')+' × '+S.height.toFixed(1).replace('.',',')+' m, '+String(a).replace('.',',')+' m²)',per*a]);
+ if(S.hoek)L.push(['Hoekprofielen',PR.hoek*S.height*S.hoek]);
+ if(S.remove)L.push(['Oude gevelbekleding verwijderen',PR.verwijder*a]);
+ if(S.steiger)L.push(['Steiger / hoogwerker',PR.steiger*a]);
+ return L}
+function total(){var t=0;lines().forEach(function(l){t+=l[1]});return t}
+function opt(on,attr,svg,b,d){return '<button type="button" class="opt'+(on?' on':'')+'" '+attr+'>'+(svg||'')+'<b>'+b+'</b>'+(d?'<span class="d">'+d+'</span>':'')+'</button>'}
+function stp(key,label,min,max,st){return '<div class="step"><div class="nm">'+label+'<small>'+String(min).replace('.',',')+' – '+String(max).replace('.',',')+' m</small></div><button type="button" data-st="'+key+'" data-d="-'+st+'" aria-label="minder">−</button><output>'+S[key].toFixed(1).replace('.',',')+' m</output><button type="button" data-st="'+key+'" data-d="'+st+'" aria-label="meer">+</button></div>'}
+var LIM={width:[.5,15,.5],height:[.5,6,.1]};
+function head(t,s){return '<h2>'+t+'</h2><p class="sub">'+s+'</p>'}
+function chips(k,arr,lab,txt){return '<div class="lbl">'+lab+'</div><div class="chips">'+arr.map(function(n,i){return '<button type="button" class="chip'+(S[k]===i?' on':'')+'" data-ch="'+k+':'+i+'">'+n+'</button>'}).join('')+'</div>'}
+function render(){
+ document.getElementById('tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" data-go="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('');
+ var h='';
+ if(cur===0)h=head('Hoe groot is de gevel?','Tik op plus en min. Het 3D-beeld past direct mee.')+stp('width','Breedte',.5,15,.5)+stp('height','Hoogte',.5,6,.1)+'<p class="hint">Oppervlak: '+String(m2()).replace('.',',')+' m²</p>';
+ if(cur===1)h=head('Hout of composiet?','Composiet is onderhoudsarm, hout heeft een warme uitstraling.')+'<div class="opts">'+MAT.map(function(n,i){return opt(S.style===i,'data-style="'+i+'"',ico(i,0),n,i?'Onderhoudsarm':'Natuurlijk')}).join('')+'</div>'+chips('dir',DIR,'Montagerichting');
+ if(cur===2)h=head('Kies je kleur','Zo ziet je gevel eruit.')+'<div class="lbl" style="margin-top:0">Kleur: <span style="color:var(--cu)">'+COL[S.color]+'</span></div><div class="sw">'+COL.map(function(n,i){return '<button type="button" class="'+(S.color===i?'on':'')+'" data-col="'+i+'" style="background:'+CC[i]+'" aria-label="'+n+'"></button>'}).join('')+'</div>'+(S.style?'':chips('behandel',['Onbehandeld','Behandeld / geschilderd'],'Houtafwerking'));
+ if(cur===3)h=head('Extra opties','Handig om er meteen bij te nemen.')+chips('remove',['Geen','Oude bekleding eraf'],'Oude gevelbekleding')+chips('hoek',['Geen','1 hoek','2 hoeken'],'Hoekprofielen')+chips('steiger',['Niet nodig','Steiger / hoogwerker'],'Hoogte')+'<p class="hint">Onderconstructie (regelwerk) zit in de m²-prijs.</p>';
+ if(cur===4)h=head('Jouw gevel','Na opmeten volgt de definitieve prijs.')+'<div class="sum">'+lines().map(function(l){return '<div><span>'+l[0]+'</span><span>'+eur(l[1])+'</span></div>'}).join('')+'<div><span><b>Totaal</b></span><span>'+eur(total())+'</span></div></div><div class="nav"><button class="btn ghost" type="button" data-go="3">Terug</button><button class="btn cu" type="button" data-go="5">Volgende</button></div>';
+ if(cur<4)h+='<div class="nav">'+(cur?'<button class="btn ghost" type="button" data-go="'+(cur-1)+'">Terug</button>':'<span></span>')+'<button class="btn" type="button" data-go="'+(cur+1)+'">Volgende</button></div>';
+ if(cur===5)h=head('Jouw gegevens','Vul je gegevens in en verstuur je aanvraag.')+AKSF.html()+'<div class="nav"><button class="btn ghost" type="button" data-go="4">Terug</button><span></span></div>';document.getElementById('step').innerHTML=h;document.getElementById('price').textContent=eur(total());bind();if(cur===5)AKSF.bind(function(){return {title:'Rabat gevelbekleding',text:lines().map(function(l){return '- '+l[0]+': '+(l[1]==null?'op aanvraag':eur(l[1]))}).join('\n')+'\nTotaal: '+eur(total())+'\n\n'+det()}});sync3();post()}
+function v3(){return {width:S.width,height:S.height,style:S.style,color:S.color,direction:S.dir}}
+var f3=document.getElementById('f3d'),ready=false;
+function sync3(){if(!ready)return;try{f3.contentWindow.postMessage({aksEvent:'cine-view',v:v3()},location.origin)}catch(e){}}
+f3.addEventListener('load',function(){ready=true;setTimeout(sync3,500)});
+(function(){var o=v3(),q=new URLSearchParams({embed:'1',type:'rabat',view:'only',v:'95'});Object.keys(o).forEach(function(k){q.set(k,o[k])});f3.src='projecten3d.html?v=95&'+q})();
+function det(){return lines().map(function(x){return x[0]}).join('; ')}
+function post(){var hh=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+110;try{parent.postMessage({aksEvent:'resize',height:hh},location.origin);parent.postMessage({aksEvent:'offerte-height',height:hh},location.origin);parent.postMessage({aksEvent:'cine-price',total:Math.round(total()),text:eur(total())},location.origin)}catch(e){}}
+if(window.parent!==window){var st=document.createElement('style');st.textContent='.bar{display:none!important}body{padding-bottom:20px!important}';document.head.append(st)}
+function bind(){var q=function(s,f){document.querySelectorAll(s).forEach(f)},ch=function(s,f){q(s,function(b){b.onclick=function(){f(b);render()}})};
+ ch('[data-go]',function(b){cur=+b.dataset.go;window.scrollTo(0,0)});
+ ch('[data-style]',function(b){S.style=+b.dataset.style});ch('[data-col]',function(b){S.color=+b.dataset.col});
+ ch('[data-ch]',function(b){var p=b.dataset.ch.split(':');S[p[0]]=+p[1]});
+ ch('[data-st]',function(b){var k=b.dataset.st,L=LIM[k],v=+(S[k]+ +b.dataset.d).toFixed(1);S[k]=Math.max(L[0],Math.min(L[1],v))});
+ var add=document.getElementById('add');if(add)add.onclick=function(){var p={job:'Rabat gevelbekleding',qty:m2(),rate:Math.round(total()/m2()*100)/100,option:S.style,details:det()};window.open('offerte.html?v=95&project='+encodeURIComponent(JSON.stringify(p))+'#items','_top')}}
+document.getElementById('goSum').onclick=function(){cur=4;render();window.scrollTo(0,0)};
+render();
+})();
+</script></body></html>

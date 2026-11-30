@@ -1,0 +1,91 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rabat samenstellen | AKS Allround</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+.stage{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:4}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+h2{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt{display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;width:100%}
+.opt.on{border-color:var(--cu);background:#fff7ee;box-shadow:0 0 0 3px rgba(168,86,26,.15)}
+.opt svg{width:100%;height:64px;background:#f3efe6;border-radius:10px}.opt b{font-size:.98rem}.opt .d{color:var(--mute);font-size:.84rem;line-height:1.3}.opt em{font-style:normal;font-weight:800;color:var(--cu);font-size:.88rem}
+.lbl{font-weight:800;margin:18px 0 8px}
+.step{display:flex;align-items:center;gap:10px;margin:8px 0}
+.step .nm{flex:1;font-weight:700}.step .nm small{display:block;font-weight:500;color:var(--mute)}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid var(--blk);background:#fff;font:700 24px/1 inherit;cursor:pointer;color:var(--blk)}
+.step output{min-width:78px;text-align:center;font-weight:800;font-size:1.2rem}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}.sw button.on{box-shadow:0 0 0 3px var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink)}.chip.on{background:var(--blk);border-color:var(--blk);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;border:2px solid var(--blk);background:var(--blk);color:#fff;cursor:pointer}.btn.ghost{background:#fff;color:var(--blk)}.btn.cu{background:var(--cu);border-color:var(--cu)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.sum div span:last-child{font-weight:800;text-align:right}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blk);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.bar b{font-size:1.3rem;margin-right:auto}.bar span{opacity:.8}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;background:var(--cu2);color:#fff;cursor:pointer}
+.pic{display:flex;align-items:center;justify-content:center;height:64px;background:#f3efe6;border-radius:10px;overflow:hidden;color:#8A6A3A}.pic svg{width:auto;height:100%;background:none;border-radius:0}.pic img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:0}.pic>span{width:100%!important;height:100%!important;border-radius:0!important}.opt svg{background:none}</style></head><body>
+<main class="wrap"><div class="stage"><iframe id="f3d" title="3D rabat" style="width:100%;height:470px;border:0;display:block;background:#fff"></iframe></div><div class="tabs" id="tabs"></div><section class="card" id="step"></section></main>
+<div class="bar"><span>Totaal</span><b id="price">Op aanvraag</b><button id="goSum" type="button">Bekijk</button></div>
+<script src="fence-tiles.js"></script><script src="aks-form.js"></script><script>
+(function(){
+var eur=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')};
+var fm=function(n){return String(n).replace('.',',')};
+/* PRIJZEN per meter (indicatief, aanpasbaar) */
+var PR={hout:[110,120,125,135],horiz:15,laag:-10,dubbel:20,pl23:15,mortel:6.75,poort:[0,370,390,425,450],slopen:50};
+var SHAPE=['1 lijn','2 lijnen','3 lijnen','4 lijnen','L-vorm','U-vorm','T-vorm','L-vorm + losse lijn'],SL=['Zijde A','Zijde B','Zijde C','Zijde D'];
+var NS=[1,2,3,4,2,3,2,3];
+var HOUT=['Grenen','Red class wood','Douglas','Zwart'],HC=['#c9ae52','#a45a3c','#b98550','#26282a'],POST=['Antraciet','Wit','Gecoat'],PC=['#3d4144','#ecebe6','#1f2224'],CAP=['Vlak','Piramide','Kegel','Halfrond','Doorlopend'],POORT=['Geen poort','Grenen poort','Red class poort','Douglas poort','Zwarte poort'];
+var S={shape:0,width:6,depth:4,side:4,len4:4,hsel:1,color:0,direction:0,planks:0,slope:0,drop:.4,post:0,plate:0,cap:0,extras:0,swing:0,remove:0};
+var TABS=['Vorm','Maat','Hout','Palen','Poort','Totaal','Gegevens'],cur=0;
+function len(){var A=S.width,B=S.depth,C=S.side,D=S.len4;return +([A,A+B,A+B+C,A+B+C+D,A+B,A+B+C,A+B,A+B+C][S.shape]).toFixed(1)}
+function rate(){return PR.hout[S.color]+(S.direction?PR.horiz:0)+(S.hsel===0?PR.laag:0)+(S.plate?PR.dubbel:0)+(S.planks?PR.pl23:0)}
+function lines(){var l=len(),L=[];
+ L.push(['Schutting '+HOUT[S.color].toLowerCase()+', '+fm(l)+' m, '+(S.hsel===0?'1 m':'2 m')+' hoog, '+(S.direction?'horizontaal':'verticaal'),rate()*l]);
+ L.push(['Beton en mortel voor de palen',PR.mortel*l]);
+ if(S.extras)L.push([POORT[S.extras]+' in zijde A ('+(S.swing?'rechts':'links')+' open)',PR.poort[S.extras]]);
+ if(S.remove)L.push(['Oude schutting slopen (vanaf € 50 per meter)',PR.slopen*l]);
+ return L}
+function total(){var t=0;lines().forEach(function(l){if(l[1]!=null)t+=l[1]});return t}
+function shapeIco(i){var s='<svg viewBox="0 0 60 46" aria-hidden="true" fill="none" stroke="#8A6A3A" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">';if(i<4){for(var m=0;m<i+1;m++)s+='<path d="M'+(30+(m-i/2)*11)+' 6V40"/>'}else s+='<path stroke-width="5" d="'+['M10 36H48V10','M12 36V10H48V36','M8 12H52M30 12V38'][i-4]+'"/>';return s+'</svg>'}
+function pic(h){return '<div class="pic">'+h+'</div>'}
+function bars(n){var s='<svg viewBox="0 0 64 48" aria-hidden="true">';for(var i=0;i<n;i++)s+='<rect x="'+(4+i*(56/n))+'" y="6" width="'+(56/n*.7)+'" height="36" fill="#8A6A3A"/>';return s+'</svg>'}
+function dirIco(h){var s='<svg viewBox="0 0 64 48" aria-hidden="true">';for(var i=0;i<7;i++)s+=h?'<rect x="6" y="'+(6+i*5.6)+'" width="52" height="4.4" fill="#8A6A3A"/>':'<rect x="'+(6+i*7.6)+'" y="6" width="6" height="36" fill="#8A6A3A"/>';return s+'</svg>'}
+function tp(k,arr,tiles,lab,names){return '<div class="lbl">'+lab+'</div><div class="opts">'+arr.map(function(n,i){return opt(S[k]===i,'data-ch="'+k+':'+i+'"',pic(tiles[i]),n)}).join('')+'</div>'}
+function opt(on,attr,svg,b,d){return '<button type="button" class="opt'+(on?' on':'')+'" '+attr+'>'+(svg||'')+'<b>'+b+'</b>'+(d?'<span class="d">'+d+'</span>':'')+'</button>'}
+function stp(key,label,min,max,st){return '<div class="step"><div class="nm">'+label+'<small>'+fm(min)+' – '+fm(max)+' m</small></div><button type="button" data-st="'+key+'" data-d="-'+st+'" aria-label="minder">−</button><output>'+fm(S[key].toFixed(1))+' m</output><button type="button" data-st="'+key+'" data-d="'+st+'" aria-label="meer">+</button></div>'}
+var LIM={width:[1,30,.5],depth:[1,30,.5],side:[1,30,.5],len4:[1,30,.5],drop:[.1,1,.1]};
+function head(t,s){return '<h2>'+t+'</h2><p class="sub">'+s+'</p>'}
+function chips(k,arr,lab,fmt){return '<div class="lbl">'+lab+'</div><div class="chips">'+arr.map(function(n,i){return '<button type="button" class="chip'+(S[k]===i?' on':'')+'" data-ch="'+k+':'+i+'">'+(fmt?fmt(n,i):n)+'</button>'}).join('')+'</div>'}
+function sw(k,arr,cols,lab){return '<div class="lbl">'+lab+': <span style="color:var(--cu)">'+arr[S[k]]+'</span></div><div class="sw">'+arr.map(function(n,i){return '<button type="button" class="'+(S[k]===i?'on':'')+'" data-ch="'+k+':'+i+'" style="background:'+cols[i]+'" aria-label="'+n+'"></button>'}).join('')+'</div>'}
+function render(){
+ document.getElementById('tabs').innerHTML=TABS.map(function(t,i){return '<button type="button" data-go="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('');
+ var h='';
+ if(cur===0)h=head('Welke vorm heeft je schutting?','Kies de opzet van je tuin.')+'<div class="opts">'+SHAPE.map(function(n,i){return opt(S.shape===i,'data-ch="shape:'+i+'"',pic(FT.shape[i]),n)}).join('')+'</div>';
+ if(cur===1){h=head('Hoe lang en hoe hoog?','Tik op plus en min. Het 3D-beeld past direct mee.');var ks=['width','depth','side','len4'];for(var i=0;i<NS[S.shape];i++)h+=stp(ks[i],'Lengte '+SL[i].toLowerCase(),1,30,.5);h+='<p class="hint">Totaal: '+fm(len())+' m</p>'+tp('hsel',['1 meter (laag)','2 meter (hoog)'],[FT.height[0],FT.height[2]],'Hoogte inclusief onderplaat');}
+ if(cur===2)h=head('Hout en planken','Soort hout en hoe de planken zitten.')+tp('color',HOUT.map(function(n,i){return n+' · vanaf '+eur(PR.hout[i])+'/m'}),FT.wood,'Houtsoort')+'<div class="lbl">Plankrichting</div><div class="opts">'+['Verticaal','Horizontaal'].map(function(n,i){return opt(S.direction===i,'data-ch="direction:'+i+'"',pic(dirIco(i)),n,i?'+ € 15 per meter':'')}).join('')+'</div><div class="lbl">Aantal planken</div><div class="opts">'+[21,23].map(function(n,i){return opt(S.planks===i,'data-ch="planks:'+i+'"',pic(bars(n)),n+' planken',i?'+ € 15 per meter':'')}).join('')+'</div>'+(S.direction===0?tp('slope',['Recht','Schuin naar links','Schuin naar rechts'],FT.slope,'Bovenkant')+(S.slope?stp('drop','Hoogteverschil',.1,1,.1):''):'');
+ if(cur===3)h=head('Palen en onderplaat','De betonpalen en de afwerking onderaan.')+tp('post',POST,FT.conc,'Paalkleur')+tp('plate',['Enkele onderplaat','Dubbele onderplaat'],FT.plate,'Onderplaat')+tp('cap',CAP,FT.cap,'Paalkap');
+ if(cur===4)h=head('Poort erbij?','Een poort komt in zijde A.')+'<div class="opts">'+POORT.map(function(n,i){return opt(S.extras===i,'data-ch="extras:'+i+'"',pic(FT.gate[i]),n,i?'vanaf '+eur(PR.poort[i]):'Geen')}).join('')+'</div>'+(S.extras?tp('swing',['Links open','Rechts open'],FT.swing,'Poort draait'):'')+chips('remove',['Geen oude schutting','Oude schutting slopen'],'Oude schutting');
+ if(cur===5){var tt=total();h=head('Jouw schutting','Na opmeten volgt de definitieve prijs.')+'<div class="sum">'+lines().map(function(l){return '<div><span>'+l[0]+'</span><span>'+(l[1]==null?'Op aanvraag':eur(l[1]))+'</span></div>'}).join('')+'<div><span><b>Totaal</b></span><span>'+eur(tt)+'</span></div></div><div class="nav"><button class="btn ghost" type="button" data-go="4">Terug</button><button class="btn cu" type="button" data-go="6">Volgende</button></div>'}
+ if(cur<5)h+='<div class="nav">'+(cur?'<button class="btn ghost" type="button" data-go="'+(cur-1)+'">Terug</button>':'<span></span>')+'<button class="btn" type="button" data-go="'+(cur+1)+'">Volgende</button></div>';
+ if(cur===6)h=head('Jouw gegevens','Vul je gegevens in en verstuur je aanvraag.')+AKSF.html()+'<div class="nav"><button class="btn ghost" type="button" data-go="5">Terug</button><span></span></div>';document.getElementById('step').innerHTML=h;document.getElementById('price').textContent=eur(total());bind();if(cur===6)AKSF.bind(function(){return {title:'Hout- en betonschutting',text:lines().map(function(l){return '- '+l[0]+': '+(l[1]==null?'op aanvraag':eur(l[1]))}).join('\n')+'\nTotaal: '+eur(total())+'\n\n'+det()}});sync3();post()}
+function v3(){var o={};Object.keys(S).forEach(function(k){if(k!=='hsel')o[k]=S[k]});o.height=[1,2][S.hsel];return o}
+var f3=document.getElementById('f3d'),ready=false;
+function sync3(){if(!ready)return;try{f3.contentWindow.postMessage({aksEvent:'cine-view',v:v3()},location.origin)}catch(e){}}
+f3.addEventListener('load',function(){ready=true;setTimeout(sync3,500)});
+(function(){var o=v3(),q=new URLSearchParams({embed:'1',type:'fence',view:'only',v:'100'});Object.keys(o).forEach(function(k){q.set(k,o[k])});f3.src='projecten3d.html?v=100&'+q})();
+function det(){return 'Vorm: '+SHAPE[S.shape]+'; '+['Zijde A','Zijde B','Zijde C','Zijde D'].slice(0,NS[S.shape]).map(function(n,i){return n+': '+fm(S[['width','depth','side','len4'][i]])+' m'}).join('; ')+'; Hoogte: '+[1,2][S.hsel]+' m; Houtsoort: '+HOUT[S.color]+'; Plankrichting: '+(S.direction?'horizontaal':'verticaal')+'; '+(S.planks?'23':'21')+' planken'+(S.direction===0&&S.slope?'; Bovenkant schuin '+(S.slope===1?'naar links':'naar rechts')+' ('+fm(S.drop)+' m)':'')+'; Palen: '+POST[S.post]+'; Onderplaat: '+(S.plate?'dubbel':'enkel')+'; Paalkap: '+CAP[S.cap]+(S.remove?'; Oude schutting slopen':'')}
+function post(){var hh=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+110;try{parent.postMessage({aksEvent:'resize',height:hh},location.origin);parent.postMessage({aksEvent:'offerte-height',height:hh},location.origin);parent.postMessage({aksEvent:'cine-price',total:Math.round(total()),text:eur(total())},location.origin)}catch(e){}}
+if(window.parent!==window){var st=document.createElement('style');st.textContent='.bar{display:none!important}body{padding-bottom:20px!important}';document.head.append(st)}
+function bind(){var q=function(s,f){document.querySelectorAll(s).forEach(f)},ch=function(s,f){q(s,function(b){b.onclick=function(){f(b);render()}})};
+ ch('[data-go]',function(b){cur=+b.dataset.go;window.scrollTo(0,0)});
+ ch('[data-ch]',function(b){var p=b.dataset.ch.split(':'),v=+p[1];S[p[0]]=v});
+ ch('[data-st]',function(b){var k=b.dataset.st,L=LIM[k],v=+(S[k]+ +b.dataset.d).toFixed(1);S[k]=Math.max(L[0],Math.min(L[1],v))});
+ var add=document.getElementById('add');if(add)add.onclick=function(){var p={job:'Hout- en betonschutting',qty:len(),rate:rate(),option:S.color,gate:S.extras,swing:S.swing?'rechts open':'links open',remove:S.remove,details:det()};window.open('offerte.html?v=101&project='+encodeURIComponent(JSON.stringify(p))+'#items','_top')}}
+document.getElementById('goSum').onclick=function(){cur=5;render();window.scrollTo(0,0)};
+render();
+})();
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aanvraag | AKS Allround</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+.stage{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;margin:0 -16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:4}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 16px}
+h2{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--mute);margin:0 0 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt{display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;width:100%}
+.opt.on{border-color:var(--cu);background:#fff7ee;box-shadow:0 0 0 3px rgba(168,86,26,.15)}
+.opt svg{width:100%;height:64px;background:#f3efe6;border-radius:10px}.opt b{font-size:.98rem}.opt .d{color:var(--mute);font-size:.84rem;line-height:1.3}.opt em{font-style:normal;font-weight:800;color:var(--cu);font-size:.88rem}
+.lbl{font-weight:800;margin:18px 0 8px}
+.step{display:flex;align-items:center;gap:10px;margin:8px 0}
+.step .nm{flex:1;font-weight:700}.step .nm small{display:block;font-weight:500;color:var(--mute)}
+.step button{width:46px;height:46px;border-radius:50%;border:2px solid var(--blk);background:#fff;font:700 24px/1 inherit;cursor:pointer;color:var(--blk)}
+.step output{min-width:78px;text-align:center;font-weight:800;font-size:1.2rem}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}.sw button.on{box-shadow:0 0 0 3px var(--cu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink)}.chip.on{background:var(--blk);border-color:var(--blk);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;border:2px solid var(--blk);background:var(--blk);color:#fff;cursor:pointer}.btn.ghost{background:#fff;color:var(--blk)}.btn.cu{background:var(--cu);border-color:var(--cu)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.sum div span:last-child{font-weight:800;text-align:right}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+.bar-x{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blk);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}.bar b{font-size:1.3rem;margin-right:auto}.bar span{opacity:.8}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;background:var(--cu2);color:#fff;cursor:pointer}
+</style></head><body><main class="wrap"><section class="card" id="step"><h2 id="ttl">Vertel ons je klus</h2><p class="sub">Omschrijf kort wat je wilt laten doen. Wij nemen contact met je op voor een offerte.</p><label style="display:grid;gap:5px;font-weight:700;margin-bottom:12px">Wat moet er gebeuren? *<textarea id="af_what" rows="4" style="font:inherit;font-weight:500;padding:13px;border:2px solid #e3dfd6;border-radius:12px;background:#fff;color:#161512;width:100%" placeholder="Bijvoorbeeld wat, waar en hoe groot (m\u00b2 of meters)."></textarea></label><div id="frm"></div></section></main>
+<script src="aks-form.js"></script><script>
+(function(){
+var P=new URLSearchParams(location.search),dienst=P.get('dienst')||'Klus';
+document.getElementById('ttl').textContent=dienst;
+document.getElementById('frm').innerHTML=AKSF.html();
+var w=document.getElementById('af_what');
+AKSF.bind(function(){return {title:dienst,text:'Wat moet er gebeuren: '+(w.value||'(niet ingevuld)')}});
+w.oninput=function(){var e=document.getElementById('aksf');if(e)e.dispatchEvent(new Event('input'))};
+if(window.parent!==window){var s=document.createElement('style');s.textContent='body{padding-bottom:20px!important}';document.head.append(s)}
+function post(){try{var h=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+40;parent.postMessage({aksEvent:'offerte-height',height:h},location.origin)}catch(e){}}
+new ResizeObserver(post).observe(document.body);post();
+})();
+</script></body></html>

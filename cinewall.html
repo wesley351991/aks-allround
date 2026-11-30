@@ -1,0 +1,137 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cinewall samenstellen | AKS Allround</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--paper:#fff;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E;--tan:#D9B27F}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:84px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px}
+.prog{display:flex;gap:6px;margin:0 0 18px}.prog i{flex:1;height:5px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--cu)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 18px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cu)}
+h2{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;margin:8px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;gap:12px}
+.opt{display:grid;gap:6px;text-align:left;width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer}
+.opt.on{border-color:var(--cu);background:#fff7ee;box-shadow:0 0 0 3px rgba(168,86,26,.15)}
+.opt .pic{background:#f3efe6;border-radius:10px;display:block;width:100%}
+.opt b{font-size:1rem}.opt span.d{color:var(--mute);font-size:.85rem;line-height:1.35}.opt em{font-style:normal;font-weight:800;color:var(--cu);font-size:.9rem}
+.opts{grid-template-columns:1fr 1fr}.opts .opt:last-child:nth-child(odd){grid-column:1/-1}
+.stage{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:4}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.92rem;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer}
+.tabs button.on{background:var(--cu);border-color:var(--cu);color:#fff}
+.tabs button.done{border-color:var(--cu)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blk);border-color:var(--blk);color:#fff}
+.lbl{font-weight:800;margin:20px 0 8px}
+input[type=range]{width:100%;accent-color:var(--cu);height:34px}
+.hint{color:var(--mute);font-size:.9rem;margin:6px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;border:2px solid var(--blk);background:var(--blk);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--blk)}.btn.cu{background:var(--cu);border-color:var(--cu)}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}.sw.on{box-shadow:0 0 0 3px var(--blk)}
+.preview{background:var(--blk);border-radius:20px;padding:16px;margin-top:16px;color:#fff}
+.preview svg{width:100%;height:auto;display:block;background:#2a2926;border-radius:12px}
+.preview small{display:block;color:#bdb8ad;margin-top:8px;text-align:center}
+.sum{display:grid;gap:0;margin:8px 0 0}.sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.sum div span:last-child{font-weight:800;white-space:nowrap}
+.tot{font-size:1.5rem;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--blk);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.bar span{opacity:.8}.bar b{font-size:1.5rem;margin-right:auto}
+.bar button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 22px;background:var(--cu2);color:#fff;cursor:pointer}
+.preview .chip.on{background:var(--cu2);border-color:var(--cu2);color:#fff}[hidden]{display:none!important}
+</style></head><body>
+<main class="wrap"><div class="stage"><iframe id="f3d" title="3D weergave cinewall" style="width:100%;height:470px;border:0;display:block;background:#fff"></iframe></div><div class="tabs" id="prog" role="tablist"></div><section class="card" id="step"></section></main>
+<div class="bar"><span>Totaal vanaf</span><b id="price">€ 0</b><button id="goSum" type="button">Bekijk</button></div>
+<script src="aks-form.js"></script><script>
+(function(){
+var eur=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')};
+var LAY=[
+ {n:'Puur',d:'Rustige wand met alleen tv en haard',min:1.6,p:0,tag:'Inbegrepen'},
+ {n:'Duo',d:'Een verlichte vitrine links en rechts',min:2.6,p:250},
+ {n:'Kwartet',d:'Twee vitrines per kant, boven elkaar',min:2.6,p:500},
+ {n:'Galerij',d:'Drie vitrines per kant, volledig gevuld',min:2.6,p:750},
+ {n:'Asymmetrisch',d:'Drie vitrines aan één kant, tv iets opzij',min:2.6,p:375},
+ {n:'Zuilen',d:'Twee hoge, smalle kolommen naast de tv',min:2.6,p:500},
+ {n:'Plankenwand',d:'Open eiken planken aan de zijkant',min:2.6,p:350}];
+var BASE=1900;
+var HAARD=[
+ {n:'Haard Klassiek',d:'Frontale haard, slank, slechts 11,8 cm diep',w:[[152,0]]},
+ {n:'Haard Breed',d:'Frontale haard met een breder en vuller vlammenbeeld',w:[[152,150]]},
+ {n:'Haard Panorama',d:'Glas aan drie kanten, vlammen ook van opzij zichtbaar',w:[[152,250]]},
+ {n:'Haard Diepte 3D',d:'Diep 3D-vuur mét warmte (750 / 1500 W)',w:[[90,396],[120,506],[150,696],[180,896]]}];
+var TV=[[55,0,1.23],[65,0,1.45],[75,0,1.66],[85,150,1.88]];
+var HGT=[['Tot 2,70 m',2.7,0],['2,71–3,00 m',3.0,350],['3,01–3,50 m',3.5,700]];
+var KAST=[['Geen meubel','Wand loopt door tot op de vloer',0,0],['Meubel 180 cm','Zwevend, greeploos',450,180],['Meubel 240 cm','Zwevend, greeploos',500,240],['Meubel 300 cm','Zwevend, greeploos',650,300],['Meubel 360 cm','Zwevend, greeploos',800,360]];
+var KLEUR=[['Wit','#ece8df'],['Zandbeige','#cdbfa8'],['Lichtgrijs','#b9b9b4'],['Antraciet','#3f4245']];
+var S={lay:0,w:2.7,h:1,tv:1,hm:0,hw:0,led:false,kast:0,sb:false,kl:0};
+var STEPS=['Model','Maat','Vuur','Licht','Meubel','Kleur','Totaal','Gegevens'];var cur=0;
+function widthExtra(w){return w>4.5?700:w>4?350:0}
+function haardP(){var h=HAARD[S.hm],x=h.w[Math.min(S.hw,h.w.length-1)];return x[1]}
+function rows(){var l=LAY[S.lay],r=[['Wand model '+l.n,BASE+l.p]];
+ if(widthExtra(S.w))r.push(['Breedte '+S.w.toFixed(2).replace('.',',')+' m',widthExtra(S.w)]);
+ if(HGT[S.h][2])r.push(['Hoogte '+HGT[S.h][0],HGT[S.h][2]]);
+ if(TV[S.tv][1])r.push(['Tv '+TV[S.tv][0]+'"',TV[S.tv][1]]);
+ var h=HAARD[S.hm],hx=h.w[Math.min(S.hw,h.w.length-1)];if(hx[1])r.push([h.n+' '+hx[0]+' cm',hx[1]]);
+ if(S.led)r.push(['Lichtrand om de tv',200]);
+ if(S.kast)r.push([KAST[S.kast][0],KAST[S.kast][2]]);
+ if(S.sb)r.push(['Inbouwplek soundbar',100]);return r}
+function total(){return rows().reduce(function(a,r){return a+r[1]},0)}
+function lay(i){
+ var o='<svg class="pic" viewBox="0 0 220 124" aria-hidden="true"><defs><linearGradient id="gw'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3eee4"/><stop offset="1" stop-color="#d6cdbb"/></linearGradient><linearGradient id="gn'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4b87e"/><stop offset="1" stop-color="#a86f32"/></linearGradient><linearGradient id="gt'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2c"/><stop offset=".5" stop-color="#0c0c0d"/><stop offset="1" stop-color="#1c1c1e"/></linearGradient><radialGradient id="gf'+i+'"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e06a1b"/></radialGradient></defs>';
+ o+='<polygon points="12,8 208,8 208,108 12,108" fill="url(#gw'+i+')"/><polygon points="208,8 216,13 216,113 208,108" fill="#b9ae98"/><polygon points="12,108 208,108 216,113 20,113" fill="#8f856f"/><ellipse cx="110" cy="118" rx="96" ry="4" fill="#000" opacity=".18"/>';
+ var tx=(i===4||i===6)?126:110;
+ function nis(x,y,w,h){o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="url(#gn'+i+')"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="1" fill="#fff3d6" opacity=".35"/><rect x="'+x+'" y="'+(y+h-2)+'" width="'+w+'" height="2" fill="#6e4519"/>'}
+ if(i===1){nis(24,22,30,62);nis(166,22,30,62)}
+ if(i===2){for(var k=0;k<2;k++){nis(24,16+k*38,30,32);nis(166,16+k*38,30,32)}}
+ if(i===3){for(var k=0;k<3;k++){nis(22,14+k*30,30,25);nis(168,14+k*30,30,25)}}
+ if(i===4){for(var k=0;k<3;k++)nis(22,14+k*30,30,25)}
+ if(i===5){nis(22,14,28,88);nis(170,14,28,88)}
+ if(i===6){for(var k=0;k<3;k++){o+='<rect x="18" y="'+(22+k*28)+'" width="70" height="7" fill="url(#gn'+i+')"/><rect x="18" y="'+(29+k*28)+'" width="70" height="3" fill="#000" opacity=".15"/>'}}
+ o+='<rect x="'+(tx-36)+'" y="18" width="72" height="42" rx="2" fill="url(#gt'+i+')"/><polygon points="'+(tx-34)+',20 '+(tx+10)+',20 '+(tx-14)+',58 '+(tx-34)+',58" fill="#fff" opacity=".07"/>';
+ o+='<rect x="'+(tx-34)+'" y="72" width="68" height="20" rx="2" fill="#111"/><ellipse cx="'+tx+'" cy="88" rx="26" ry="6" fill="url(#gf'+i+')" opacity=".95"/>';
+ return o+'</svg>'}
+function pv(){sync3()}
+function head(i,t,s){return '<h2 style="font-size:1.45rem">'+t+'</h2><p class="sub">'+s+'</p>'}
+function nav(i){return '<div class="nav">'+(i?'<button class="btn ghost" type="button" data-go="'+(i-1)+'">Terug</button>':'<span></span>')+(i<6?'<button class="btn" type="button" data-go="'+(i+1)+'">Volgende</button>':'')+'</div>'}
+function render(){
+ document.getElementById('prog').innerHTML=STEPS.map(function(t,i){return '<button type="button" data-go="'+i+'" class="'+(i===cur?'on':'')+'">'+(i+1)+'. '+t+'</button>'}).join('');
+ var h='',i=cur;
+ if(i===0){h=head(0,'Kies het model van je tv-wand','Tik op het model dat het best bij je woonkamer past.')+'<div class="opts">'+LAY.map(function(l,k){return '<button class="opt'+(S.lay===k?' on':'')+'" data-lay="'+k+'" type="button">'+lay(k)+'<b>'+l.n+'</b><span class="d">'+l.d+' · vanaf '+String(l.min).replace('.',',')+' m</span><em>'+(l.p?'+'+eur(l.p):l.tag)+'</em></button>'}).join('')+'</div>'}
+ if(i===1){var mn=LAY[S.lay].min;if(S.w<mn)S.w=mn;h=head(1,'Meet je muur op','Sleep naar de breedte van je muur en kies de hoogte en je tv.')+'<div class="lbl">Breedte: <span id="wv">'+S.w.toFixed(2).replace('.',',')+' m</span></div><input id="wr" type="range" min="'+mn+'" max="5" step=".05" value="'+S.w+'"><p class="hint">Tot 4,00 m geen toeslag. Daarboven: tot 4,50 m +€ 350, tot 5,00 m +€ 700.</p><div class="lbl">Hoogte</div><div class="row">'+HGT.map(function(x,k){return '<button class="chip'+(S.h===k?' on':'')+'" data-h="'+k+'" type="button">'+x[0]+(x[2]?' · +'+eur(x[2]):'')+'</button>'}).join('')+'</div><div class="lbl">Schermgrootte</div><div class="row">'+TV.map(function(x,k){return '<button class="chip'+(S.tv===k?' on':'')+'" data-tv="'+k+'" type="button">'+x[0]+'"'+(x[1]?' · +'+eur(x[1]):'')+'</button>'}).join('')+'</div>'}
+ if(i===2){var hd=HAARD[S.hm];h=head(2,'Welk vuur wil je in de wand?','Een inbouwhaard die de hele wand laat leven.')+'<div class="opts">'+HAARD.map(function(x,k){var ex=x.w[0][1];return '<button class="opt'+(S.hm===k?' on':'')+'" data-hm="'+k+'" type="button"><b>'+x.n+'</b><span class="d">'+x.d+'</span><em>'+(k===0?'Inbegrepen bij 152 cm':(k<3?'+'+eur(ex)+' bij 152 cm':'+'+eur(x.w[2][1])+' bij 150 cm'))+'</em></button>'}).join('')+'</div><div class="lbl">Breedte haard</div><div class="row">'+hd.w.map(function(x,k){return '<button class="chip'+(Math.min(S.hw,hd.w.length-1)===k?' on':'')+'" data-hw="'+k+'" type="button">'+x[0]+' cm'+(x[1]?' · +'+eur(x[1]):'')+'</button>'}).join('')+'</div>'+(hd.w.length<2?'<p class="hint">Andere breedtes? Vraag het ons in de offerte.</p>':'')}
+ if(i===3){h=head(3,'Zacht licht achter je scherm',LAY[S.lay].p?'De vitrines zijn al verlicht. Wil je ook een lichtrand om je tv?':'Een lichtrand om de tv maakt de wand \'s avonds echt af.')+'<div class="opts"><button class="opt'+(S.led?' on':'')+'" data-led="1" type="button"><b>Lichtrand om de tv</b><span class="d">Warm LED-licht dat achter het scherm gloeit</span><em>+'+eur(200)+'</em></button></div>'}
+ if(i===4){h=head(4,'Meubel onder de haard','Een zwevend opbergmeubel zonder grepen, op maat van je wand.')+'<div class="opts">'+KAST.map(function(x,k){return '<button class="opt'+(S.kast===k?' on':'')+'" data-kast="'+k+'" type="button"><b>'+x[0]+'</b><span class="d">'+x[1]+'</span><em>'+(x[2]?'+'+eur(x[2]):'€ 0')+'</em></button>'}).join('')+'<button class="opt'+(S.sb?' on':'')+'" data-sb="1" type="button"><b>Inbouwplek soundbar</b><span class="d">Verdiept vak onder het scherm</span><em>+'+eur(100)+'</em></button></div>'}
+ if(i===5){h=head(5,'Geef de wand zijn kleur','Kies een afwerking. Een andere kleur? Meld het bij je aanvraag.')+'<div class="row">'+KLEUR.map(function(x,k){return '<button class="sw'+(S.kl===k?' on':'')+'" data-kl="'+k+'" type="button" style="background:'+x[1]+'" aria-label="'+x[0]+'"></button>'}).join('')+'</div><p class="hint">Gekozen: '+KLEUR[S.kl][0]+' (inbegrepen)</p>'}
+ if(i===6){var rr=rows();h=head(6,'Jouw tv-wand op een rij','Dit is je keuze. Na het opmeten ter plaatse krijg je een vaste prijs.')+'<div class="sum">'+rr.map(function(r){return '<div><span>'+r[0]+'</span><span>'+eur(r[1])+'</span></div>'}).join('')+'<div><span>Kleur</span><span>'+KLEUR[S.kl][0]+'</span></div><div><span class="tot">Vanaf-prijs</span><span class="tot">'+eur(total())+'</span></div></div><p class="hint">Prijzen zijn een indicatie. Montage en transport bespreken we in de offerte.</p><div class="nav"><button class="btn ghost" type="button" data-go="5">Terug</button><button class="btn cu" type="button" data-go="7">Volgende</button></div>'}
+ if(i===7)h=head(7,'Jouw gegevens','Vul je gegevens in en verstuur je aanvraag.')+AKSF.html()+'<div class="nav"><button class="btn ghost" type="button" data-go="6">Terug</button><span></span></div>'
+ if(i<6)h+=nav(i);
+ document.getElementById('step').innerHTML=h;
+ document.getElementById('price').textContent=eur(total());pv();bind();if(i===7)AKSF.bind(function(){return {title:'Cinewall',text:rows().map(function(r){return '- '+r[0]+': '+eur(r[1])}).join('\n')+'\nTotaal: '+eur(total())+'\n\n'+det()}});post();postPrice()}
+function det(){var l=LAY[S.lay],hd=HAARD[S.hm],hx=hd.w[Math.min(S.hw,hd.w.length-1)];return ['Model: '+l.n,'Breedte '+S.w.toFixed(2).replace('.',',')+' m','Hoogte '+HGT[S.h][0].toLowerCase(),'Tv '+TV[S.tv][0]+'"','Vuur: '+hd.n+' '+hx[0]+' cm','Lichtrand: '+(S.led?'ja':'nee'),'Meubel: '+KAST[S.kast][0],'Soundbar-plek: '+(S.sb?'ja':'nee'),'Wandkleur: '+KLEUR[S.kl][0]].join('; ')}
+function postPrice(){try{if(window.parent!==window)parent.postMessage({aksEvent:'cine-price',total:Math.round(total())},location.origin)}catch(e){}}
+if(window.parent!==window){var st=document.createElement('style');st.textContent='.bar{display:none!important}body{padding-bottom:20px!important}';document.head.append(st)}
+function post(){try{var hh=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+110;parent.postMessage({aksEvent:'resize',height:hh},location.origin);parent.postMessage({aksEvent:'offerte-height',height:hh},location.origin)}catch(e){}}
+function bind(){var q=function(s){return document.querySelectorAll(s)};
+ q('[data-go]').forEach(function(b){b.onclick=function(){cur=+b.dataset.go;render();window.scrollTo(0,0)}});
+ q('[data-lay]').forEach(function(b){b.onclick=function(){S.lay=+b.dataset.lay;render()}});
+ q('[data-h]').forEach(function(b){b.onclick=function(){S.h=+b.dataset.h;render()}});
+ q('[data-tv]').forEach(function(b){b.onclick=function(){S.tv=+b.dataset.tv;render()}});
+ q('[data-hm]').forEach(function(b){b.onclick=function(){S.hm=+b.dataset.hm;S.hw=HAARD[S.hm].w.length>2?2:0;render()}});
+ q('[data-hw]').forEach(function(b){b.onclick=function(){S.hw=+b.dataset.hw;render()}});
+ q('[data-led]').forEach(function(b){b.onclick=function(){S.led=!S.led;render()}});
+ q('[data-kast]').forEach(function(b){b.onclick=function(){S.kast=+b.dataset.kast;render()}});
+ q('[data-sb]').forEach(function(b){b.onclick=function(){S.sb=!S.sb;render()}});
+ q('[data-kl]').forEach(function(b){b.onclick=function(){S.kl=+b.dataset.kl;render()}});
+ var wr=document.getElementById('wr');if(wr)wr.oninput=function(){S.w=+wr.value;document.getElementById('wv').textContent=S.w.toFixed(2).replace('.',',')+' m';document.getElementById('price').textContent=eur(total());pv();postPrice()};
+ var add=document.getElementById('add');if(add&&/solo=1/.test(location.search)){var msg='Offerteaanvraag Cinewall (richtprijs '+eur(total())+')\n'+rows().map(function(r){return r[0]+': '+eur(r[1])}).join('\n')+'\n'+det();add.textContent='Naar offerteformulier';add.onclick=function(){var p={job:'Cinewall',qty:1,rate:Math.round(total()),option:0,details:det()};window.open('offerte.html?v=78&project='+encodeURIComponent(JSON.stringify(p))+'#items','_top')};var wa=document.createElement('a');wa.className='btn ghost';wa.textContent='WhatsApp';wa.target='_blank';wa.href='https://wa.me/31641071486?text='+encodeURIComponent(msg);add.parentNode.appendChild(wa);add=null}
+ if(add)add.onclick=function(){var p={job:'Cinewall',qty:1,unit:'stuks',rate:Math.round(total()),option:0,details:det()};if(window.parent!==window){parent.postMessage({aksEvent:'add-project',project:p},location.origin);add.textContent='Toegevoegd ✓'}else{add.textContent='Open dit via de offertepagina'}}}
+document.getElementById('goSum').onclick=function(){cur=6;render();window.scrollTo(0,0)};
+function v3(){var hd=HAARD[S.hm],hx=hd.w[Math.min(S.hw,hd.w.length-1)][0]/100,k=KAST[S.kast];return {width:S.w,height:HGT[S.h][1],depth:.35,style:(S.lay>0?3:2),color:4,cw:{lay:S.lay,tvw:TV[S.tv][2],hw:hx,led:S.led,kast:S.kast>0,kw:k[3]/100,sb:S.sb,wc:KLEUR[S.kl][1]}}}
+var f3=document.getElementById('f3d'),ready=false;
+function sync3(){if(!ready)return;try{f3.contentWindow.postMessage({aksEvent:'cine-view',v:v3()},location.origin)}catch(e){}}
+f3.addEventListener('load',function(){ready=true;setTimeout(sync3,400);setTimeout(sync3,1200)});
+(function(){var o=v3(),q=new URLSearchParams({embed:'1',type:'cine',view:'only',v:'80',width:o.width,height:o.height,depth:o.depth,style:o.style,color:o.color,cw:JSON.stringify(o.cw)});f3.src='projecten3d.html?'+q})();
+render();
+})();
+</script></body></html>
