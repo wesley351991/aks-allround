@@ -1,4 +1,4 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Veranda samenstellen | AKS Allround</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Veranda samenstellen | ASK Allround</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--ink:#161512;--mute:#6b665d;--line:#e3dfd6;--bg:#f6f4ef;--cu:#8A6A3A;--cu2:#A8844F;--blk:#0E0E0E}
@@ -33,14 +33,14 @@ h2{font-size:1.45rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.sub{
 <script src="aks-form.js"></script><script>
 (function(){
 var eur=function(n){return '€ '+Math.round(n).toLocaleString('nl-NL')},nl=function(n){return n.toFixed(1).replace('.',',')};
-/* PRIJZEN (schatting AKS, aanpasbaar) */
+/* PRIJZEN (schatting ASK, aanpasbaar) */
 var PR={dak:[290,290,390,390],goot:[0,120,200],zon:[0,150,190],wand:[0,140,450,300],licht:[0,180,320],mont:45};
 var KL=['Antraciet (RAL 7016)','Wit (RAL 9016)','Zwart (RAL 9005)'],KC=['#3a3e41','#f1f1ed','#1e1f21'];
 var DAK=['Polycarbonaat helder','Polycarbonaat opaal','Glas helder','Glas gelaagd'],DD=['Lichtdoorlatend, voordelig','Wit gediffuseerd licht, minder zon','Strak en helder','Veilig gelaagd glas'];
 var GOOT=['Kwartrond','Vierkant','Strak verdekt'],GD=['Klassiek, standaard','Moderne hoeklijn','Onzichtbare goot in de balk'];
 var ZON=['Geen zonwering','Op het dak (opbouw)','Onder het dak (onderbouw)'];
 var WAND=['Open','Spijlen','Glazen schuifwand','Vast glas'],WD=['Geen wand','Verticale aluminium spijlen','Schuiven open en dicht','Strak glas, vaste wand'];
-var LI=['Geen verlichting','LED-spots','LED-spots + dimmer'],MON=['Zelf bouwen (pakket)','Laten monteren door AKS'];
+var LI=['Geen verlichting','LED-spots','LED-spots + dimmer'],MON=['Zelf bouwen (pakket)','Laten monteren door ASK'];
 var S={goot:0,kl:0,dak:0,w:5,d:3,h:2.6,zon:0,front:0,left:0,right:0,licht:0,mon:1};
 var TABS=['Goot','Kleur','Dak','Maten','Zonwering','Voorkant','Linkerzijde','Rechterzijde','Verlichting','Monteren','Totaal','Gegevens'],cur=0,LAST=TABS.length-1,SUM=LAST-1;
 var CAPS=function(){return [['Goot',GOOT[S.goot]],['Kleur',KL[S.kl]],['Dak',DAK[S.dak]],['Maat',nl(S.w)+' × '+nl(S.d)+' m'],['Zonwering',ZON[S.zon]],['Voorkant',WAND[S.front]],['Linkerzijde',WAND[S.left]],['Rechterzijde',WAND[S.right]],['Verlichting',LI[S.licht]],['Monteren',MON[S.mon]],['Totaal',priceText()],['Gegevens','Bijna klaar']][cur]};
@@ -62,7 +62,7 @@ function lines(){var a=m2(),L=[];
  if(S.zon)L.push(['Zonwering '+(S.zon===1?'op het dak':'onder het dak'),PR.zon[S.zon]*a]);
  [['front','Voorkant',S.w],['left','Linkerzijde',S.d],['right','Rechterzijde',S.d]].forEach(function(s){var v=S[s[0]];if(v>0)L.push([s[1]+': '+WAND[v],PR.wand[v]*s[2]*S.h])});
  if(S.licht)L.push(['Verlichting: '+LI[S.licht],PR.licht[S.licht]]);
- if(S.mon)L.push(['Montage door AKS',PR.mont*a]);
+ if(S.mon)L.push(['Montage door ASK',PR.mont*a]);
  return L}
 function total(){var t=0;lines().forEach(function(l){t+=l[1]});return {t:t,unk:false,any:true}}
 function priceText(){return eur(total().t)}
