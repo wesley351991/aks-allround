@@ -25,7 +25,7 @@ ol{padding-left:20px;margin:6px 0}foot,.foot{display:block;text-align:center;col
 <header><div><h1>Bezoekers</h1><p>askallround.nl</p></div><button class="btn" id="ref" hidden>↻ Ververs</button></header>
 <div class="wrap" id="app"></div>
 <script>
-var GC_CODE=''; // GoatCounter-code, bijvoorbeeld "askallround" (zelfde code als in site.js)
+var GC_CODE='askallround'; // GoatCounter-code, bijvoorbeeld "askallround" (zelfde code als in site.js)
 var LS='ask_gc_',code=GC_CODE||get('code'),key=get('key'),per='today',$=function(s){return document.querySelector(s)};
 function get(k){try{return localStorage.getItem(LS+k)||''}catch(e){return''}}function set(k,v){try{v?localStorage.setItem(LS+k,v):localStorage.removeItem(LS+k)}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
