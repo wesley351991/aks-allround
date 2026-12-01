@@ -25,5 +25,5 @@ if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.se
 (function(){var GC='';if(!GC||/^(localhost|127\.)/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)})();
 
 /* Aanvragen-inbox (Google Apps Script): plak hieronder de /exec-link; leeg = uit */
-window.ASK_INBOX='https://script.google.com/macros/s/AKfycbzxTCCP7C5m3yayTxBJ4HNeveS-Lto9TiiibR-jRFCcHprKPxnNSQ8h0cXg5uTPHIRQ/exec';
+window.ASK_INBOX='https://script.google.com/macros/s/AKfycbzxTCCP7C5m3yayTxBJ4HNeveS-Lto9TiiibR-jRFCcHprKPxnNSQ8hOcXg5uTPHIRQ/exec';
 window.askInbox=function(o){if(!window.ASK_INBOX)return;try{fetch(window.ASK_INBOX,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}catch(e){}};

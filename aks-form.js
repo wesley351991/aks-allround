@@ -1,5 +1,5 @@
 /* Aanvragen-inbox: /exec-link hieronder invullen */
-var ASK_INBOX_F='https://script.google.com/macros/s/AKfycbzxTCCP7C5m3yayTxBJ4HNeveS-Lto9TiiibR-jRFCcHprKPxnNSQ8h0cXg5uTPHIRQ/exec';
+var ASK_INBOX_F='https://script.google.com/macros/s/AKfycbzxTCCP7C5m3yayTxBJ4HNeveS-Lto9TiiibR-jRFCcHprKPxnNSQ8hOcXg5uTPHIRQ/exec';
 function askInboxF(o){if(!ASK_INBOX_F)return;try{fetch(ASK_INBOX_F,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}catch(e){}}
 (function(){
 var D={name:'',mail:'',phone:'',street:'',zip:'',place:'',km:'',home:'Eengezinswoning',notes:'',agree:false};
