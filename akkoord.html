@@ -61,7 +61,8 @@ $('#go').onclick=function(){var er=$('#er');er.hidden=true;
  var sig=cv.toDataURL('image/png');
  var t=document.createElement('canvas');t.width=240;t.height=Math.round(240*cv.height/cv.width);var c=t.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,t.width,t.height);c.drawImage(cv,0,0,t.width,t.height);sig=t.toDataURL('image/jpeg',.5);
  var b=$('#go');b.disabled=true;b.textContent='Versturen...';
- var o={type:'akkoord',nr:nr,naam:naam,akkoordNaam:n,sig:sig,werk:P.get('werk')||'',prijs:pr||''};
+ if(sig.length>3600){t.width=160;t.height=Math.round(160*cv.height/cv.width);c.fillRect(0,0,t.width,t.height);c.drawImage(cv,0,0,t.width,t.height);sig=t.toDataURL('image/jpeg',.4)}
+ var o={naam:n,dienst:'AKKOORD '+nr,omschrijving:'AKKOORD|'+nr+'|'+sig};
  try{fetch(INBOX,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(x){}
  var f={_subject:'Akkoord ontvangen '+nr+' - '+n,Offertenummer:nr,Klant:naam,Getekend_door:n,Werk:P.get('werk')||'',Prijs:pr||'',_captcha:'false',_template:'table'};
  fetch('https://formsubmit.co/ajax/info@askallround.nl',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(f)}).catch(function(){}).then(function(){$('#main').hidden=true;$('#done').hidden=false;scrollTo(0,0)});
