@@ -1,3 +1,6 @@
+/* Aanvragen-inbox: /exec-link hieronder invullen */
+var ASK_INBOX_F='';
+function askInboxF(o){if(!ASK_INBOX_F)return;try{fetch(ASK_INBOX_F,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}catch(e){}}
 (function(){
 var D={name:'',mail:'',phone:'',street:'',zip:'',place:'',km:'',home:'Eengezinswoning',notes:'',agree:false};
 var F=[['name','Naam *','text','name',1],['mail','E-mailadres *','email','email',1],['phone','Telefoonnummer *','tel','tel',1],['street','Straat en huisnummer *','text','street-address',1],['zip','Postcode *','text','postal-code',1],['place','Plaats *','text','address-level2',1]];
@@ -26,7 +29,7 @@ window.AKSF={
    F.forEach(function(x){var el=document.getElementById('af_'+x[0]);el.style.borderColor='#e3dfd6';var v=D[x[0]].trim();if(!v||(x[2]==='email'&&!/^\S+@\S+\.\S+$/.test(v))){el.style.borderColor='#b3261e';if(!bad)bad=el}});
    if(!bad&&!D.agree)bad=document.getElementById('af_agree');
    if(bad){err.hidden=false;err.textContent='Vul alle velden met * in en ga akkoord.';bad.focus();return}
-   err.hidden=true;var r=text(),btn=f.querySelector('button[type=submit]'),ok=document.getElementById('af_ok');
+   err.hidden=true;var r=text();try{askInboxF({naam:D.name,telefoon:D.phone,email:D.mail,adres:D.street,postcode:D.zip,plaats:D.place,dienst:r.s.title,omschrijving:r.t})}catch(x){}var btn=f.querySelector('button[type=submit]'),ok=document.getElementById('af_ok');
    var url='mailto:info@askallround.nl?subject='+encodeURIComponent('Offerte-aanvraag: '+r.s.title+' ('+D.name+')')+'&body='+encodeURIComponent(r.t);
    btn.disabled=true;btn.textContent='Versturen...';
    fetch('https://formsubmit.co/ajax/info@askallround.nl',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'Offerte-aanvraag: '+r.s.title+' ('+D.name+')',_template:'box',_captcha:'false',Naam:D.name,Email:D.mail,Telefoon:D.phone,_replyto:D.mail,Aanvraag:r.t})})

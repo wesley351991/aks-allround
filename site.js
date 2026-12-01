@@ -23,3 +23,7 @@ if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.se
 
 /* Bezoekersteller (GoatCounter): vul hieronder de code in, bijvoorbeeld 'askallround' */
 (function(){var GC='';if(!GC||/^(localhost|127\.)/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)})();
+
+/* Aanvragen-inbox (Google Apps Script): plak hieronder de /exec-link; leeg = uit */
+window.ASK_INBOX='';
+window.askInbox=function(o){if(!window.ASK_INBOX)return;try{fetch(window.ASK_INBOX,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}catch(e){}};
