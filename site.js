@@ -20,3 +20,6 @@ if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.se
 })();
 
 (function(){document.querySelectorAll('.dd .car').forEach(function(c){c.addEventListener('click',function(e){if(window.innerWidth>980)return;e.preventDefault();e.stopPropagation();c.closest('.dd').classList.toggle('open')})})})();
+
+/* Bezoekersteller (GoatCounter): vul hieronder de code in, bijvoorbeeld 'askallround' */
+(function(){var GC='';if(!GC||/^(localhost|127\.)/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');s.src='https://gc.zgo.at/count.js';document.head.appendChild(s)})();

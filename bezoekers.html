@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Bezoekers | ASK Allround</title>
+<link rel="icon" href="assets/logo-ask.webp">
+<style>
+:root{--bg:#F4F0EA;--card:#fff;--ink:#17140F;--mute:#6A645A;--line:#E3DDD2;--cu:#B2672A;--cu2:#D9A06A;--dark:#17140F;--bar:#EFE6DA;--good:#2E7D4F;--bad:#B3261E}
+@media(prefers-color-scheme:dark){:root{--bg:#100E0B;--card:#1D1A15;--ink:#EDEBE6;--mute:#A39C8E;--line:#35302A;--cu:#D58A4B;--cu2:#E0A870;--dark:#070605;--bar:#2A2620;--good:#62B886;--bad:#EE7468}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:40px}
+header{background:var(--dark);color:#EDEBE6;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;font-size:1.6rem}header p{margin:2px 0 0;opacity:.7}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+button,input{font:inherit}.btn{border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+header .btn{border-color:rgba(255,255,255,.3);color:#EDEBE6}.btn.pri{background:var(--cu);border-color:var(--cu);color:#fff;width:100%;padding:12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bar);border-radius:12px;padding:4px;margin-bottom:14px}.seg button{border:0;background:none;border-radius:9px;padding:10px 4px;font-weight:700;cursor:pointer;color:var(--mute)}.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}.card h2{margin:0 0 4px;font-size:1.25rem}.card .sub{color:var(--mute);margin:0 0 10px;font-size:.92rem}
+.hero{background:var(--dark);color:#EDEBE6}.hero small{opacity:.7}.hero b{display:block;font-size:3rem;line-height:1.1;color:#E8C9A0}.hero .d{font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.tile{background:var(--card);border-radius:16px;padding:14px}.tile small{color:var(--mute)}.tile b{display:block;font-size:2rem;line-height:1.2}
+.r{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.r:first-of-type{border-top:0}.r .i{grid-row:1/3;font-size:1.4rem;text-align:center}.r .n{overflow-wrap:anywhere}.r .c{text-align:right;font-weight:800}.r .p{grid-column:3;text-align:right;color:var(--mute);font-size:.82rem}.r .b{grid-column:2;height:8px;border-radius:99px;background:var(--bar);overflow:hidden}.r .b i{display:block;height:100%;background:var(--cu2);border-radius:99px;min-width:6px}
+.hrs{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:8px}.hrs div{flex:1;background:var(--cu2);border-radius:4px 4px 0 0;min-height:3px;position:relative}.hrs div span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--mute)}
+.ax{display:flex;justify-content:space-between;color:var(--mute);font-size:.78rem;margin-top:4px}
+.note{color:var(--mute);font-size:.85rem}.err{background:#fdeceb;color:#8a1c14;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+ol{padding-left:20px;margin:6px 0}foot,.foot{display:block;text-align:center;color:var(--mute);font-size:.85rem;margin-top:16px}.foot a{color:inherit}
+</style></head><body>
+<header><div><h1>Bezoekers</h1><p>askallround.nl</p></div><button class="btn" id="ref" hidden>↻ Ververs</button></header>
+<div class="wrap" id="app"></div>
+<script>
+var GC_CODE=''; // GoatCounter-code, bijvoorbeeld "askallround" (zelfde code als in site.js)
+var LS='ask_gc_',code=GC_CODE||get('code'),key=get('key'),per='today',$=function(s){return document.querySelector(s)};
+function get(k){try{return localStorage.getItem(LS+k)||''}catch(e){return''}}function set(k,v){try{v?localStorage.setItem(LS+k,v):localStorage.removeItem(LS+k)}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function setup(msg){$('#ref').hidden=true;$('#app').innerHTML=(msg?'<div class="err">'+esc(msg)+'</div>':'')+'<div class="card"><h2>Eenmalig instellen</h2><ol><li>Maak een gratis account op goatcounter.com en kies een code (bijv. <b>askallround</b>).</li><li>Ga in GoatCounter naar <b>Settings → API</b> en maak een sleutel met alleen leesrechten.</li><li>Vul hieronder de code en de sleutel in. Ze blijven alleen op dit toestel.</li></ol><label class="note">GoatCounter-code</label><input id="in_code" value="'+esc(code)+'" autocapitalize="none" autocomplete="off"><label class="note">API-sleutel</label><input id="in_key" type="password" autocomplete="off"><button class="btn pri" id="go">Opslaan en bezoekers laden</button></div>';
+ $('#go').onclick=function(){code=$('#in_code').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'');key=$('#in_key').value.trim();if(!code||!key){setup('Vul beide velden in.');return}set('code',GC_CODE?'':code);set('key',key);load()}}
+function range(){var n=new Date(),s=new Date(n);s.setHours(0,0,0,0);if(per==='7')s.setDate(s.getDate()-6);if(per==='30')s.setDate(s.getDate()-29);if(per==='year'){s.setMonth(0,1)}return{start:s.toISOString(),end:n.toISOString(),len:n-s}}
+function api(path,q){var u='https://'+code+'.goatcounter.com/api/v0/'+path+'?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&');return fetch(u,{headers:{Authorization:'Bearer '+key,Accept:'application/json'}}).then(function(r){if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+var NL={'Direct':'Direct (link getypt of opgeslagen)'};
+function flag(c){c=String(c||'').toUpperCase();if(c.length!==2)return'🌍';return String.fromCodePoint.apply(null,c.split('').map(function(x){return 127397+x.charCodeAt(0)}))}
+function region(c){try{return new Intl.DisplayNames(['nl'],{type:'region'}).of(String(c).toUpperCase())}catch(e){return c}}
+function rows(list,total,icon,nameFn){if(!list||!list.length)return'<p class="note">Nog geen gegevens in deze periode.</p>';var mx=Math.max.apply(null,list.map(function(x){return x.count}));return list.map(function(x){var p=total?Math.round(x.count/total*100):0;return'<div class="r"><span class="i">'+(typeof icon==='function'?icon(x):icon)+'</span><span class="n">'+esc(nameFn?nameFn(x):x.name||'(onbekend)')+'</span><span class="c">'+x.count+'</span><span class="b"><i style="width:'+Math.max(2,Math.round(x.count/mx*100))+'%"></i></span><span class="p">'+p+'%</span></div>'}).join('')}
+function load(){var R=range();$('#app').innerHTML='<p class="note">Laden…</p>';$('#ref').hidden=false;
+ var q={start:R.start,end:R.end},q2={start:R.start,end:R.end,limit:10};
+ var prev={start:new Date(+new Date(R.start)-R.len).toISOString(),end:R.start};
+ Promise.all([api('stats/total',q),api('stats/total',prev),api('stats/hits',q2),api('stats/toprefs',q2),api('stats/locations',q2),api('stats/systems',q2),api('stats/sizes',q2),api('stats/browsers',q2),api('stats/languages',q2)]).then(function(a){render(a,R)}).catch(function(e){if(e.message==='auth'){set('key','');setup('GoatCounter weigert de sleutel of de code. Controleer beide en probeer opnieuw.')}else setup('Laden mislukt ('+e.message+'). Controleer de code, je internet en of de sleutel leesrechten heeft.')})}
+function render(a,R){var T=a[0],P=a[1],H=a[2],tot=T.total||0,pt=P.total||0,hours=new Array(24).fill(0);
+ (T.stats||[]).forEach(function(d){(d.hourly||[]).forEach(function(v,i){hours[i]+=v})});var mxh=Math.max(1,Math.max.apply(null,hours)),peak=hours.indexOf(Math.max.apply(null,hours)),days=Math.max(1,Math.round(R.len/864e5)),now=new Date().getHours();
+ var delta=pt?Math.round((tot-pt)/pt*100):null,dtxt=delta==null?'Nog geen vorige periode om mee te vergelijken':(delta>=0?'▲ +':'▼ ')+delta+'% t.o.v. vorige periode';
+ var lbl={today:'vandaag','7':'laatste 7 dagen','30':'laatste 30 dagen',year:'dit jaar'}[per];
+ var phone=0,sys=a[5].stats||[],stot=sys.reduce(function(s,x){return s+x.count},0);sys.forEach(function(x){if(/iphone|ios|android|ipad/i.test(x.name))phone+=x.count});
+ var h='<div class="seg">'+[['today','Vandaag'],['7','7 dagen'],['30','30 dagen'],['year','Dit jaar']].map(function(x){return'<button data-p="'+x[0]+'" aria-pressed="'+(per===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+ '<div class="card hero"><small>Bezoekers '+lbl+'</small><b>'+tot+'</b><span class="d">'+dtxt+'</span></div>'+
+ '<div class="tiles"><div class="tile"><small>Gemiddeld per dag</small><b>'+(Math.round(tot/days*10)/10).toString().replace('.',',')+'</b></div><div class="tile"><small>Drukste uur</small><b>'+(tot?peak+':00':'-')+'</b></div><div class="tile"><small>Op een telefoon</small><b>'+(stot?Math.round(phone/stot*100):0)+'%</b></div><div class="tile"><small>Vorige periode</small><b>'+pt+'</b></div></div>'+
+ '<div class="card"><h2>Wanneer kijken ze?</h2><p class="sub">Per uur van de dag, opgeteld over de gekozen periode.</p><div class="hrs">'+hours.map(function(v){return'<div style="height:'+Math.round(v/mxh*100)+'%" title="'+v+' bezoekers">'+(v&&v===mxh?'<span>'+v+'</span>':'')+'</div>'}).join('')+'</div><div class="ax"><span>0u</span><span>6u</span><span>12u</span><span>18u</span><span>24u</span></div></div>'+
+ '<div class="card"><h2>Welke pagina\'s bekijken ze?</h2><p class="sub">Meest bezochte pagina\'s.</p>'+rows(H.hits,tot,function(x){return/prijzen/.test(x.path)?'💶':/contact|aanvraag|offerte/.test(x.path)?'✉️':x.path==='/'||/index/.test(x.path)?'🏠':'📄'},function(x){return x.title&&x.title!==x.path?x.title.replace(/\s*\|.*$/,''):x.path})+'</div>'+
+ '<div class="card"><h2>Hoe vinden ze je?</h2><p class="sub">Via welke website of app mensen bij jou terechtkwamen.</p>'+rows(a[3].stats,tot,'🔗',function(x){return NL[x.name]||x.name||'Direct (link getypt of opgeslagen)'})+'</div>'+
+ '<div class="card"><h2>Uit welk land?</h2><p class="sub">Uit welke landen je bezoekers komen.</p>'+rows(a[4].stats,tot,function(x){return flag(x.id)},function(x){return x.id&&x.id.length===2?region(x.id):x.name})+'</div>'+
+ '<div class="card"><h2>Telefoon of computer?</h2><p class="sub">'+(stot?Math.round(phone/stot*100):0)+'% bekijkt je site op een telefoon.</p>'+rows(a[5].stats,tot,function(x){return/iphone|ios|android|ipad/i.test(x.name)?'📱':'💻'})+'</div>'+
+ '<div class="card"><h2>Schermgrootte</h2><p class="sub">Op wat voor scherm je site bekeken wordt.</p>'+rows(a[6].stats,tot,function(x){return/phone/i.test(x.name)?'📱':/tablet/i.test(x.name)?'📲':'🖥️'},function(x){return({Phones:'Telefoon',Tablets:'Tablet','Desktop/laptop':'Computer','Desktop HD':'Groot scherm','Larger than HD':'Extra groot scherm',Unknown:'Onbekend'})[x.name]||x.name})+'</div>'+
+ '<div class="card"><h2>Welke browser of app?</h2><p class="sub">Ook zie je hier of mensen je site openden vanuit Facebook of Instagram.</p>'+rows(a[7].stats,tot,'🌐')+'</div>'+
+ '<div class="card"><h2>Taal van de telefoon</h2><p class="sub">In welke taal de telefoon of computer van bezoekers staat.</p>'+rows(a[8].stats,tot,'🗣️',function(x){try{return new Intl.DisplayNames(['nl'],{type:'language'}).of(x.id||x.name)}catch(e){return x.name}})+'</div>'+
+ '<span class="foot">Bijgewerkt om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+' · <a href="#" id="wis">sleutel wissen</a> · <a href="https://'+esc(code)+'.goatcounter.com" target="_blank" rel="noopener">uitgebreide statistieken</a></span>';
+ $('#app').innerHTML=h;document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){per=b.dataset.p;load()}});$('#wis').onclick=function(e){e.preventDefault();set('key','');set('code','');key='';code=GC_CODE;setup()}}
+$('#ref').onclick=load;
+if(code&&key)load();else setup();
+</script></body></html>
