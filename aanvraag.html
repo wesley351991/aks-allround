@@ -34,7 +34,14 @@ var P=new URLSearchParams(location.search),dienst=P.get('dienst')||'Klus';
 document.getElementById('ttl').textContent=dienst;
 document.getElementById('frm').innerHTML=AKSF.html();
 var w=document.getElementById('af_what');
-AKSF.bind(function(){return {title:dienst,text:'Wat moet er gebeuren: '+(w.value||'(niet ingevuld)')}});
+var SL={Binnen:['Houten vloer verwijderen','Laminaat verwijderen','Vloerbedekking verwijderen','Keuken demonteren','Badkamer / toilet demonteren','Trapbekleding verwijderen','Behang verwijderen','Niet-dragende binnenwand'],Buiten:['Schutting / poort verwijderen','Afdak / overkapping demonteren','Tuinhuis demonteren','Gevelbekleding verwijderen','Buitenbetimmering verwijderen']};
+var side=/buiten$/i.test(dienst)?'Buiten':'Binnen',sel={},isSl=/^Sloopwerk (binnen|buiten)$/i.test(dienst);
+function chipHtml(list,on,attr){return list.map(function(t){return '<button type="button" class="chip'+(on(t)?' on':'')+'" '+attr+'="'+t.replace(/"/g,'&quot;')+'">'+t.replace(/&/g,'&amp;')+'</button>'}).join('')}
+function ping(){var e=document.getElementById('aksf');if(e)e.dispatchEvent(new Event('input'))}
+function drawSl(){document.getElementById('ttl').textContent='Sloopwerk '+side.toLowerCase();document.getElementById('sl_side').innerHTML=chipHtml(['Binnen','Buiten'],function(t){return t===side},'data-side');document.getElementById('sl_what').innerHTML=chipHtml(SL[side],function(t){return sel[t]},'data-what');document.getElementById('sl_hint').style.display=side==='Binnen'?'':'none'}
+if(isSl){var box=document.createElement('div');box.innerHTML='<div class="lbl" style="margin-top:0">Waar gaat het om?</div><div class="chips" id="sl_side"></div><div class="lbl">Wat moet eruit? (meerdere mogelijk)</div><div class="chips" id="sl_what"></div><p class="hint" id="sl_hint">Let op: wij verwijderen geen tegelvloeren. Wel houten vloeren, laminaat en vloerbedekking.</p><div style="height:14px"></div>';w.closest('label').before(box);drawSl();
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.side){side=b.dataset.side;sel={}}else if(b.dataset.what){sel[b.dataset.what]=!sel[b.dataset.what]}drawSl();ping()})}
+AKSF.bind(function(){var picked=Object.keys(sel).filter(function(k){return sel[k]});var extra=isSl?'Sloopwerk '+side.toLowerCase()+(picked.length?': '+picked.join(', '):'')+'. ':'';return {title:isSl?'Sloopwerk '+side.toLowerCase():dienst,text:extra+'Wat moet er gebeuren: '+(w.value||'(niet ingevuld)')}});
 w.oninput=function(){var e=document.getElementById('aksf');if(e)e.dispatchEvent(new Event('input'))};
 if(window.parent!==window){var s=document.createElement('style');s.textContent='body{padding-bottom:20px!important}';document.head.append(s)}
 function post(){try{var h=Math.ceil(document.querySelector('main').getBoundingClientRect().height)+40;parent.postMessage({aksEvent:'offerte-height',height:h},location.origin)}catch(e){}}
