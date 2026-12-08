@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /bezoekers.html
+Disallow: /akkoord.html
+Disallow: /aanvraag.html
+
+Sitemap: https://askallround.nl/sitemap.xml
