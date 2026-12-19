@@ -155,7 +155,7 @@ function draw(){const a=state(),rect=canvas.getBoundingClientRect(),W=rect.width
    if(hasGate){bx(ax,o0+gs,1,0,cz-.03,fh*.97,.03,shade(fcol,.75),true);bx(ax,o0+gs,1,.15,cz-.045,.08,.02,'#2c2f31');bx(ax,o0+gs,1,fh*.97-.2,cz-.045,.08,.02,'#2c2f31');bx(ax,o0+gs+.9,.06,fh*.45,cz-.05,.1,.03,'#d2d3d4')}};
   let mx=0,mz=0;for(const [ax,x0,z0,len,isA] of segs){draw(ax,x0,z0,len,isA);mx=Math.max(mx,ax==='x'?x0+len:x0+.1);mz=Math.max(mz,ax==='z'?z0+len:z0+.1)}
   w=mx;d=mz+.1;h=fh;
-  {const SC=window.__scene||new URLSearchParams(location.search).get('scene')||'row';
+  {const SC=window.__scene||new URLSearchParams(location.search).get('scene')||'modern';
    if(SC!=='plain'){const night=!!window.__night,sb=(...q)=>{box(...q);boxes[boxes.length-1].sc=1},T=night?.62:1,tc=c=>night?shade(c,.62):c;
     const gr=night?'#35502f':'#9cc07a',trim=tc('#f2efe8'),glass=night?'#ffd98a':'#a9cfe2',zf=-.12;
     tiles.push({p:[[-30,-.014,-26],[w+9,-.014,-26],[w+9,-.014,d+8],[-30,-.014,d+8]],col:gr,layer:-4});
@@ -168,6 +168,15 @@ function draw(){const a=state(),rect=canvas.getBoundingClientRect(),W=rect.width
     const roofZ=(x,wd,y0,hz,D,col,n=6)=>{const st=wd/2/n;for(let q=0;q<n;q++)sb(x+q*st-.25*(q===0),y0+q*.34,hz-.3,wd-2*q*st+(q===0?.5:0),.34,D+.6,shade(col,1+q*.035))};
     const bush=(x,z,s)=>{sb(x,0,z,s,s*.7,s,night?'#2f4d2a':'#5f8f43');sb(x+s*.15,s*.7,z+s*.15,s*.7,s*.35,s*.7,night?'#35572f':'#6fa04e')};
     const tree=(x,z,s)=>{sb(x+s*.42,0,z+s*.42,s*.16,s*1.1,s*.16,'#6b4a33');sb(x,s*1.05,z,s,s*.55,s,night?'#2d4b29':'#4f8040');sb(x+s*.12,s*1.5,z+s*.12,s*.76,s*.5,s*.76,night?'#35572f':'#5e9549');sb(x+s*.25,s*1.9,z+s*.25,s*.5,s*.4,s*.5,night?'#3b6034':'#6aa653')};
+    {const z0=d+1.0,x1=-18,x2=w+8,P=(a,b,c,e,col,l)=>tiles.push({p:[[a,-.006,c],[b,-.006,c],[b,-.006,e],[a,-.006,e]],col,layer:l});
+     P(x1,x2,z0,z0+1.4,night?'#6c6a66':'#bdb9b0',-3.2);P(x1,x2,z0+1.4,z0+1.55,night?'#8a8883':'#e1ded6',-3.15);P(x1,x2,z0+1.55,z0+6.2,night?'#2d2f33':'#55585d',-3.2);
+     for(let k=Math.floor(x1/3);k<x2/3;k++)P(k*3,k*3+1.6,z0+3.75,z0+3.85,night?'#9a9684':'#ece8d8',-3.1);
+     for(let k=Math.floor(x1/.6);k<x2/.6;k++)P(k*.6,k*.6+.012,z0,z0+1.4,night?'#5a5853':'#a9a59b',-3.19);
+     const lamp=x=>{sb(x,0,z0+.5,.1,4.2,.1,'#3a3d41');sb(x,4.1,z0+.4,.1,.1,.6,'#3a3d41');sb(x-.1,4.0,z0+.95,.3,.14,.3,night?'#fff2b8':'#d8d8d0')};
+     lamp(w/2+5);lamp(w/2-9);
+     const car=(x,col)=>{sb(x,.25,z0+4.6,4.2,.7,1.8,tc(col));sb(x+.9,.95,z0+4.7,2.2,.6,1.6,tc('#2c3138'));sb(x+.95,1.0,z0+4.65,2.1,.5,.05,glass);for(const a of [.6,3.0])for(const b of [4.55,6.1])sb(x+a,0,z0+b,.6,.45,.3,'#1b1c1d')};
+     car(w/2-4.5,'#9a1f1f');car(w/2+5,'#cfd3d6');
+     tree(w/2+11,z0+.2,1.3);tree(w/2-12,z0+.2,1.3)}
     const cx=SC==='row'?-9.4:SC==='semi'?-5.8:-3.75;
     if(SC==='row'){const n=4,uw=4.6,x0=cx-n*uw/2,D=8,hz=zf-D,cols=['#b4603c','#a35538','#c2704a','#9a4e35','#b86a45'],doorc=['#2f5d50','#7a2c2c','#2f4a6b','#3a3a3a','#5b6b2f'];
      for(let u=0;u<n;u++){const x=x0+u*uw,b=tc(cols[u]);sb(x,0,hz,uw-.02,5.4,D,b);sb(x,5.3,zf-.12,uw-.02,.14,.14,trim);sb(x,2.55,zf-.03,uw-.02,.06,.04,shade(b,.8));
